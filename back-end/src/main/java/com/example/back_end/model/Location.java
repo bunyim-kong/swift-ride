@@ -9,7 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity 
-@Table (name = "location")
+@Table (name = "locations")
 public class Location {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
@@ -21,5 +21,5 @@ public class Location {
     @Column (nullable = false)
     private String province;
 
-    
+
 }
