@@ -26,4 +26,5 @@ public class Seat {
     private Integer seatColumn;
 
     @Column (nullable = false)
-    private String seatNumber;}
+    private String seatNumber;
+}

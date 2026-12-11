@@ -9,7 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity 
-@Table (name = "buses")
+@Table (name = "busses")
 public class Bus {
     @Id 
     @GeneratedValue (strategy = jakarta.persistence.GenerationType.IDENTITY)
@@ -22,5 +22,12 @@ public class Bus {
     private Integer capacity;
 
     @Enumerated(EnumType.STRING)
+    @Column (name = "status")
     private BusStatus status;
+
+    public enum BusStatus {
+        ACTIVE,
+        INACTIVE,
+        MAINTENANCE
+    }
 }
