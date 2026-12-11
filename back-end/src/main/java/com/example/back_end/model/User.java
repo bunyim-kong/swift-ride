@@ -20,10 +20,15 @@ public class User {
     private String name;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "role")
+    @Column (name = "role")
     private Role role;
 
-    @Column(name = "phone_num", unique = true, nullable = false)
+    public enum Role {
+        ADMIN,
+        USER
+    }
+
+    @Column ( name = "phone_num", unique = true, nullable = false)
     private String phoneNumber;
 
     @Column (unique = true, nullable = false)
@@ -32,8 +37,4 @@ public class User {
     @Column (name = "password")
     private String passwordHassh;
 
-    public enum Role {
-        ADMIN,
-        USER
-    }
 }
