@@ -34,59 +34,9 @@ public class Route {
     @Column(precision = 10, scale = 2)
     private BigDecimal distance;
 
+    @Column(nullable = false)
     private String destination;
 
     @OneToMany(mappedBy = "route", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RouteStop> stops = new ArrayList<>();
-
-    public Route() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Location getLocation() {
-        return location;
-    }
-
-    public void setLocation(Location location) {
-        this.location = location;
-    }
-
-    public BigDecimal getDistance() {
-        return distance;
-    }
-
-    public void setDistance(BigDecimal distance) {
-        this.distance = distance;
-    }
-
-    public String getDestination() {
-        return destination;
-    }
-
-    public void setDestination(String destination) {
-        this.destination = destination;
-    }
-
-    public List<RouteStop> getStops() {
-        return stops;
-    }
-
-    public void setStops(List<RouteStop> stops) {
-        this.stops = stops;
-    }
 }
