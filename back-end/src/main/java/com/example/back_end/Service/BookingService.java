@@ -1,14 +1,12 @@
 package com.example.back_end.Service;
 
+import com.example.back_end.model.Booking;
 import java.util.List;
 
-import com.example.back_end.dto.BookingRequest;
-import com.example.back_end.dto.BookingResponse;
-
 public interface BookingService {
-    List<BookingResponse> getBooking();
-    BookingResponse getBookingById(Long id);
-    BookingResponse createBooking(BookingRequest request);
-    BookingResponse updateBooking(Long id, BookingRequest request);
+    List<Booking> getBooking();
+    Booking getBookingById(Long id);
+    Booking createBooking(Booking booking);
+    Booking updateBooking(Long id, Booking booking);
     void deleteBooking(Long id);
 }
