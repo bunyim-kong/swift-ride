@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+@theme {
+  --color-ride-forest: #17392e;
+  --color-ride-muted: #54665c;
+  --color-ride-canvas: #f5f6ed;
+  --color-ride-surface: #f8f9f4;
+  --color-ride-border: #dce3d6;
+  --color-ride-soft: #e8ede1;
+  --color-ride-light: #e5efdc;
+  --color-ride-lime: #def08e;
+  --color-ride-unavailable: #c3c6c3;
+}
+
+body {
+  @apply bg-ride-canvas font-sans text-ride-forest;
+}

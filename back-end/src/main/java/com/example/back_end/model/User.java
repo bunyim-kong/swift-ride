@@ -1,6 +1,14 @@
 package com.example.back_end.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,6 +22,9 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
+@Getter
+@Setter
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity 
 @Table (name = "users")
 @Getter
@@ -25,6 +36,8 @@ public class User {
 
     @NotBlank
     @Column (nullable = false)
+    @NotBlank
+    @Size(max = 100)
     private String name;
 
     @Enumerated(EnumType.STRING)
@@ -38,15 +51,20 @@ public class User {
 
     @NotBlank
     @Column ( name = "phone_num", unique = true, nullable = false)
+    @NotBlank
+    @Size(max = 30)
     private String phoneNumber;
 
     @NotBlank
     @Email
     @Column (unique = true, nullable = false)
+    @NotBlank
+    @Email
+    @Size(max = 254)
     private String email;
 
     @JsonProperty(value = "password", access = JsonProperty.Access.WRITE_ONLY)
-    @Column (name = "password", nullable = false)
-    private String password;
+    @Column (name = "password")
+    private String passwordHassh;
 
 }

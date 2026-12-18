@@ -2,61 +2,52 @@ package com.example.back_end.Service;
 
 import com.example.back_end.Repository.LocationRepository;
 import com.example.back_end.model.Location;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional (readOnly = true)
+@Transactional
 public class LocationServiceImpl implements LocationService {
-
     private final LocationRepository locationRepository;
 
     @Override
-    public List<Location>getAllLocations(){
+    public List<Location> getLocation() {
         return locationRepository.findAll();
     }
 
     @Override
-    public Location getLocationById(Long id){
-        return locationRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.FOUND, "Location not found"));
+    public Location getLocationById(Long id) {
+        return findLocation(id);
     }
 
     @Override
-    @Transactional
-    public Location createLocation(Location location) {
-        if (locationRepository.existsByName(location.getName())) {
-            throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "Location name already exists"
-            );
-        }
-        location.setId(null);
-        return locationRepository.save(location);
+    public Location createLocation(Location input) {
+        return locationRepository.save(copyFields(new Location(), input));
     }
 
     @Override
-    @Transactional
-    public Location updateLocation (Long id, Location location) {
-        Location existingLocation = getLocationById(id);
-        if (locationRepository.existsByNameAndIdNot(location.getName(), id)) {
-            throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "Location name already exists"
-            );
-        }
-        existingLocation.setName(location.getName());
-        existingLocation.setProvince(location.getProvince());
-        return locationRepository.save(existingLocation);
+    public Location updateLocation(Long id, Location input) {
+        Location location = findLocation(id);
+        return locationRepository.save(copyFields(location, input));
     }
 
     @Override
-    @Transactional
     public void deleteLocation(Long id) {
-        Location location = getLocationById(id);
+        Location location = findLocation(id);
         locationRepository.delete(location);
     }
+
+    private Location findLocation(Long id) {
+        return EntityLookup.find(locationRepository, id, "Location");
+    }
+
+    private Location copyFields(Location location, Location input) {
+        location.setName(input.getName());
+        location.setProvince(input.getProvince());
+        return location;
+    }
+
 }

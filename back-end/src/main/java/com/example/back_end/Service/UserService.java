@@ -4,15 +4,10 @@ import com.example.back_end.model.User;
 import java.util.List;
 
 public interface UserService {
-
-    List<User>getAllUsers();
-
+    List<User> getUser();
     User getUserById(Long id);
-
-    User createUser(User user);
-
-    User updateUser(Long id, User user);
-
+    User createUser(User request);
+    User login(User request);
+    User updateUser(Long id, User request);
     void deleteUser(Long id);
-
 }

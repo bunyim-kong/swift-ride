@@ -1,5 +1,11 @@
 package com.example.back_end.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import lombok.Setter;
+
+import jakarta.validation.constraints.NotBlank;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,6 +16,9 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
+@Getter
+@Setter
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity 
 @Table (name = "locations")
 @Getter
@@ -19,12 +28,13 @@ public class Location {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column (nullable = false)
     @NotBlank
-    @Column (nullable = false, unique = true)
     private String name;
 
     @NotBlank
     @Column (nullable = false)
+    @NotBlank
     private String province;
 
 
