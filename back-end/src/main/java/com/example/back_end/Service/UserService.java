@@ -1,5 +1,18 @@
 package com.example.back_end.Service;
 
-public class UserService {
-    
+import com.example.back_end.model.User;
+import java.util.List;
+
+public interface UserService {
+
+    List<User>getAllUsers();
+
+    User getUserById(Long id);
+
+    User createUser(User user);
+
+    User updateUser(Long id, User user);
+
+    void deleteUser(Long id);
+
 }
