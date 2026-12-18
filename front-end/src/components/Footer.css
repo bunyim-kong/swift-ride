@@ -1,30 +1,126 @@
-@reference "../app/globals.css";
-
+/* Main Footer */
 .footer {
-  @apply border-t border-stone-200 bg-white text-slate-700;
+  width: 100%;
+  background-color: #0F766E;
+  color: #F1F5F9;
+  border-top: 1px solid #e5e7eb;
 }
 
-.footer-top,
-.footer-bottom {
-  @apply mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:justify-between;
+/* Footer Container */
+.footer-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
+/* Footer Top */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+/* Footer Brand */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #F1F5F9;
+}
+
+/* Footer Logo */
 .footer-logo {
-  @apply mb-2 flex items-center gap-2 text-lg font-bold text-teal-700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
+.footer-logo h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Logo Icon */
+.logo-icon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: #F5F5DC;
+  color: #0F766E;
+}
+
+/* Footer Navigation */
 .footer-nav {
-  @apply flex flex-wrap gap-x-5 gap-y-2 text-sm;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
 }
 
+.footer-nav a {
+  color: #F1F5F9;
+  text-decoration: none;
+  font-weight: 400;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover Effect */
 .footer-nav a:hover {
-  @apply text-teal-700 underline;
+  color: #F5F5DC;
+  transform: translateY(-2px);
 }
 
+/* Divider */
 .footer-divider {
-  @apply mx-auto max-w-6xl border-t border-stone-200;
+  width: 100%;
+  border-top: 1px solid rgba(241, 245, 249, 0.2);
 }
 
+/* Footer Bottom */
 .footer-bottom {
-  @apply text-sm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  font-size: 13px;
+  color: #F1F5F9;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+
+  .footer-container {
+    padding: 0 16px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-nav {
+    gap: 16px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
 }
