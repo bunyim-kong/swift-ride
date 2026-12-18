@@ -1,20 +1,14 @@
 package com.example.back_end.Controller;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import lombok.RequiredArgsConstructor;
+import com.example.back_end.model.User;
 import com.example.back_end.Service.BookingService;
 import com.example.back_end.model.Booking;
 import jakarta.validation.Valid;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import static com.example.back_end.config.ApiAccessConfig.CURRENT_USER;
 
 @RestController
 @RequestMapping("/api/bookings")
@@ -23,19 +17,31 @@ public class BookingController {
     private final BookingService bookingService;
 
     @GetMapping
-    public List<Booking> getBooking() {
-        return bookingService.getBooking();
+    public List<Booking> getBooking(@RequestAttribute(CURRENT_USER) User user) {
+        return bookingService.getBooking(user);
     }
 
     @GetMapping("/{id}")
-    public Booking getBookingById(@PathVariable Long id) {
-        return bookingService.getBookingById(id);
+    public Booking getBookingById(@PathVariable Long id, @RequestAttribute(CURRENT_USER) User user) {
+        return bookingService.getBookingById(id, user);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Booking createBooking(@Valid @RequestBody Booking booking) {
         return bookingService.createBooking(booking);
+    }
+
+    @PostMapping("/reserve")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Booking reserveBooking(@Valid @RequestBody Booking input,
+                                      @RequestAttribute(CURRENT_USER) User user) {
+        return bookingService.reserveBooking(input, user);
+    }
+
+    @PostMapping("/{id}/cancel")
+    public Booking cancelBooking(@PathVariable Long id, @RequestAttribute(CURRENT_USER) User user) {
+        return bookingService.cancelBooking(id, user);
     }
 
     @PutMapping("/{id}")
