@@ -23,18 +23,25 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
+import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 @Setter
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
 @Table(name = "routes")
+@Getter
+@Setter
 public class Route {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
     @Column(nullable = false)
     @NotBlank
     private String name;
@@ -43,10 +50,12 @@ public class Route {
     @JoinColumn(name = "location_id")
     private Location location;
 
+    @PositiveOrZero
     @Column(precision = 10, scale = 2)
     @PositiveOrZero
     private BigDecimal distance;
 
+    @NotBlank
     @Column(nullable = false)
     @NotBlank
     private String destination;

@@ -15,12 +15,19 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;   
+import jakarta.validation.constraints.NotNull;    
+import jakarta.validation.constraints.Positive;
 
 @Getter
 @Setter
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
-@Table(name = "busses")
+@Table(name = "buses")
+@Getter
+@Setter
 public class Bus {
 
     @Id
@@ -32,14 +39,16 @@ public class Bus {
     @Positive
     private Integer carNumber;
 
+    @NotNull
+    @Positive
     @Column(nullable = false)
     @NotNull
     @Positive
     private Integer capacity;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status")
-    private BusStatus status;
+    @Column(name = "status", nullable = false)
+    private BusStatus status = BusStatus.ACTIVE;
 
     public enum BusStatus {
         ACTIVE,

@@ -12,12 +12,17 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 @Setter
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity 
 @Table (name = "locations")
+@Getter
+@Setter
 public class Location {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
@@ -27,6 +32,7 @@ public class Location {
     @NotBlank
     private String name;
 
+    @NotBlank
     @Column (nullable = false)
     @NotBlank
     private String province;
