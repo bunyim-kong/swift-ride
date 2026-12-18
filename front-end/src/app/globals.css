@@ -20,3 +20,44 @@
 body {
   @apply bg-ride-canvas font-sans text-ride-forest;
 }
+
+@layer base {
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .ride-container {
+    width: min(100% - 2rem, 1240px);
+    margin-inline: auto;
+  }
+
+  .ride-page {
+    padding-block: 3.5rem 4rem;
+  }
+
+  .home-hero {
+    min-height: 525px;
+    background-color: #102c22;
+    background-image: linear-gradient(90deg, #112c23 1%, #142e25 26%, #19332800 72%),
+      url("/images/coach-countryside.webp");
+    background-position: center, right center;
+    background-repeat: no-repeat;
+    background-size: cover, auto 100%;
+  }
+
+  @media (max-width: 640px) {
+    .ride-page {
+      padding-block: 2.5rem 3rem;
+    }
+
+    .home-hero {
+      min-height: 456px;
+      background-image: linear-gradient(90deg, #0e281fed, #102b23a0 57%, #102b2366),
+        url("/images/coach-countryside.webp");
+      background-position: center, 60% center;
+    }
+  }
+}

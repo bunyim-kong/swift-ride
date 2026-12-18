@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Brand from "./Brand";
 
@@ -8,6 +10,7 @@ type NavbarProps = {
   signInHref?: string;
   links?: readonly NavLink[];
   activeHref?: string;
+  accountLabel?: string;
 };
 
 const defaultLinks = [
@@ -16,7 +19,7 @@ const defaultLinks = [
   { label: "Staff portal", href: "/admin" },
 ];
 
-export default function Navbar({ homeHref = "/", signInHref = "/sign-in", links = defaultLinks, activeHref = "/" }: NavbarProps) {
+export default function Navbar({ homeHref = "/", signInHref = "/sign-in", links = defaultLinks, activeHref = "/", accountLabel = "Sign in" }: NavbarProps) {
   return (
     <header className="bg-ride-canvas">
       <nav aria-label="Main navigation" className="mx-auto flex min-h-[66px] max-w-[1272px] items-center justify-between gap-4 px-4 md:grid md:min-h-20 md:grid-cols-[1fr_auto_1fr]">
@@ -31,7 +34,7 @@ export default function Navbar({ homeHref = "/", signInHref = "/sign-in", links 
           ))}
         </ul>
         <Link href={signInHref} className="hidden min-h-11 items-center justify-self-end rounded-full bg-ride-soft px-5 text-sm font-semibold hover:bg-ride-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ride-forest md:inline-flex">
-          Sign in
+          {accountLabel}
         </Link>
 
         <details className="relative md:hidden">
@@ -39,9 +42,9 @@ export default function Navbar({ homeHref = "/", signInHref = "/sign-in", links 
             Menu
           </summary>
           <ul className="absolute right-0 z-10 mt-2 grid w-44 rounded-xl border border-ride-border bg-white p-1 shadow-lg">
-            {[...links, { label: "Sign in", href: signInHref }].map(({ label, href }) => (
+            {[...links, { label: accountLabel, href: signInHref }].map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} aria-current={activeHref === href ? "page" : undefined} className="flex min-h-11 items-center rounded px-3 text-sm font-medium hover:bg-ride-light focus-visible:outline-2 focus-visible:outline-ride-forest">
+                <Link href={href} onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")} aria-current={activeHref === href ? "page" : undefined} className="flex min-h-11 items-center rounded px-3 text-sm font-medium hover:bg-ride-light focus-visible:outline-2 focus-visible:outline-ride-forest">
                   {label}
                 </Link>
               </li>

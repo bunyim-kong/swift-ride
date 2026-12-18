@@ -2,13 +2,9 @@
 
 import { useId } from "react";
 
-export type TripSeat = {
-  id: number;
-  seatNumber: string;
-  seatRow: number;
-  seatColumn: number;
-  available: boolean;
-};
+import type { TripSeat } from "@/services/trips.service";
+
+export type { TripSeat } from "@/services/trips.service";
 
 type SeatPickerProps = {
   seats: readonly TripSeat[];
