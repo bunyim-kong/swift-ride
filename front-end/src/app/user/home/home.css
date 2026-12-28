@@ -6,8 +6,43 @@
   --sr-muted: #7d887e;
   --sr-line: #e9ece2;
 }
+/* Global SwiftRide typography and consistent sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
   background: var(--sr-cream);
+  color: var(--sr-green);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Keep decorative emphasis consistent with the reference design */
+.sr-hero h1 em,
+.sr-section-heading h2 em,
+.sr-light-heading h2 em,
+.sr-final-cta h2 em {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
 }
 .sr-container {
   width: min(1120px, calc(100% - 64px));
@@ -581,41 +616,4 @@ body {
   }
 }
 
-/* Global SwiftRide typography and consistent sizing */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: "DM Sans", sans-serif;
-  background: var(--sr-cream);
-  color: var(--sr-green);
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-img,
-svg {
-  max-width: 100%;
-}
-
-/* Keep decorative emphasis consistent with the reference design */
-.sr-hero h1 em,
-.sr-section-heading h2 em,
-.sr-light-heading h2 em,
-.sr-final-cta h2 em {
-  font-family: "Playfair Display", serif;
-  font-weight: 500;
-}
