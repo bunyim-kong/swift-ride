@@ -14,15 +14,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
-import jakarta.validation.constraints.NotBlank;   
-import jakarta.validation.constraints.NotNull;    
-import jakarta.validation.constraints.Positive;
+import jakarta.persistence.Table; 
 
-@Getter
-@Setter
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
 @Table(name = "buses")
