@@ -36,7 +36,7 @@ export default function Navbar() {
 
        
         <div className="hidden items-center gap-7 text-sm font-medium text-slate-700 md:flex">
-          <Link href="/" className="transition hover:text-teal-700">
+          <Link href="/trip" className="transition hover:text-teal-700">
             Find a trip
           </Link>
 
