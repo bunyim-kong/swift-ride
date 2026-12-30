@@ -6,9 +6,9 @@ export default function HomePage() {
     <>
       <Navber />
 
-      <main>
+      <main className="mt-6">
         <div className="sr-container sr-hero-wrap">
-            <h1>hii</h1>
+            <h1 className="text-4xl">hii</h1>
         </div>
       </main>
 
