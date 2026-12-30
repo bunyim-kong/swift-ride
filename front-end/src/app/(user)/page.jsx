@@ -6,29 +6,27 @@ import DepartureTimetable from "../../components/home/DepartureTimetable";
 import RouteNetwork from "../../components/home/RouteNetwork";
 import TravelChecklist from "../../components/home/TravelChecklist";
 import FAQ from "../../components/home/FAQ";
-import TravelQuestions from "../../components/home/TravelQuestions";
 import FinalCTA from "../../components/home/FinalCTA";
-import './home.css'
 
 export default function Home() {
   return (
     <>
-      <div className="sr-container sr-hero-wrap">
-        <Hero />
-        <BookingForm />
-      </div>
+      <main>
+        <div className="mx-auto max-w-[1280px] px-8 max-[800px]:px-[18px] max-[560px]:px-[14px]">
+          <div className="relative mb-[100px] max-[800px]:mb-[170px] max-[560px]:mb-[210px]">
+            <Hero />
+            <BookingForm />
+          </div>
 
-      <div className="sr-container">
-        <StepCard />
-        <PopularDestinations />
-        <DepartureTimetable />
-        <RouteNetwork />
-        <TravelChecklist />
+          <StepCard />
+          <PopularDestinations />
+          <DepartureTimetable />
+          <RouteNetwork />
+          <TravelChecklist />
+        </div>
         <FAQ />
-      </div>
-
-      <TravelQuestions />
-      <FinalCTA />
+        <FinalCTA />
+      </main>
     </>
   );
 }

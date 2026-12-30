@@ -4,9 +4,12 @@ import Footer from '../../components/Footer'
 export default function Userlayout({ children }) {
     return (
         <>
-        <Navbar />
-        <main className='mt-30 mb-7'>{children}</main>
-        <Footer />
+        <div className="min-h-screen bg-[#f5f6ec]">
+            <Navbar />
+            <main className='mt-30'>{children}</main>
+            <Footer />
+        </div>
+
         </>
     )
 }
